@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+    --color-background: #F5F0E6;
+    --color-surface: #FFFFFF;
+    --color-secondary: #E9DFCE;
+    --color-text: #5C5040;
+    --color-muted: #958777;
+    --color-accent: #E07A5F;
+    --color-border: #E5DCCB;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition:
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+.theme-background {
+    background-color: var(--color-background);
+}
+
+.theme-surface {
+    background-color: var(--color-surface);
+}
+
+.theme-secondary {
+    background-color: var(--color-secondary);
+}
+
+.theme-text {
+    color: var(--color-text);
+}
+
+.theme-muted {
+    color: var(--color-muted);
+}
+
+.theme-accent {
+    color: var(--color-accent);
+}
+
+.theme-accent-bg {
+    background-color: var(--color-accent);
+}
+
+.theme-border {
+    border-color: var(--color-border);
+}
