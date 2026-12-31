@@ -22,7 +22,7 @@ export default function Sidebar({ onClose }) {
     ];
 
     return (
-        <aside className="flex h-full w-64 shrink-0 flex-col border-r border-[var(--color-border)] bg-[var(--color-background)] p-4">
+        <aside className="flex h-full min-h-screen w-64 shrink-0 flex-col border-r border-[var(--color-border)] bg-[var(--color-background)] p-4">
             <div className="mb-8 flex items-center justify-between">
                 <Link
                     to="/"

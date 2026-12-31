@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { Plus, NotebookPen, Menu } from "lucide-react";
 
-export default function Navbar() {
+export default function Navbar({ onMenuClick }) {
     const location = useLocation();
 
     return (
@@ -31,7 +31,8 @@ export default function Navbar() {
 
                     <button
                         type="button"
-                        aria-label="Open menu"
+                        onClick={onMenuClick}
+                        aria-label="Open navigation menu"
                         className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] transition hover:bg-[var(--color-secondary)] lg:hidden"
                     >
                         <Menu size={20} />

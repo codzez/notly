@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Plus, ListTodo } from "lucide-react";
+import { Plus, ListTodo, Download } from "lucide-react";
 
 import TodoCard from "./TodoCard";
 import TodoForm from "./TodoForm";
@@ -30,6 +30,38 @@ export default function TodoList() {
     } = useTodo();
 
     const filteredTodos = getTodos(filter);
+
+    // Export the complete todo collection (not just the currently selected filter).
+    function exportTodosAsMarkdown() {
+        const escapeMarkdown = (value = "") => String(value)
+            .replace(/\\/g, "\\\\")
+            .replace(/([`*_{}\[\]()#+.!|>~-])/g, "\\$1");
+
+        const markdown = [
+            "# Notly Todos",
+            "",
+            `- Total: ${totalTodos}`,
+            `- Completed: ${completedCount}`,
+            `- Remaining: ${activeCount}`,
+            "",
+            ...getTodos("all").flatMap((todo) => [
+                `- [${todo.completed ? "x" : " "}] ${escapeMarkdown(todo.title)}`,
+                ...(todo.description ? [`  ${escapeMarkdown(todo.description).replace(/\n/g, "\n  ")}`] : []),
+                ""
+            ])
+        ].join("\n");
+
+        const file = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `notly-todos-${new Date().toISOString().slice(0, 10)}.md`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    }
+
     function handleSubmit({ title, description, color }) {
         if (editingTodo) {
             updateTodo(editingTodo.id, title, description, color);
@@ -67,17 +99,28 @@ export default function TodoList() {
                     </p>
                 </div>
 
-                <button
-                    type="button"
-                    onClick={() => {
-                        setEditingTodo(null);
-                        setShowForm(!showForm);
-                    }}
-                    className="flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--color-accent)]"
-                >
-                    <Plus size={17} />
-                    Add Todo
-                </button>
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                    <button
+                        type="button"
+                        onClick={exportTodosAsMarkdown}
+                        disabled={totalTodos === 0}
+                        className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-secondary)] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        <Download size={16} />
+                        Export .md
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setEditingTodo(null);
+                            setShowForm(!showForm);
+                        }}
+                        className="flex items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-95"
+                    >
+                        <Plus size={17} />
+                        Add Todo
+                    </button>
+                </div>
             </div>
 
             {/* Progress */}

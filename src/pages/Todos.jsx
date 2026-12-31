@@ -3,14 +3,14 @@ import TodoList from "../components/TodoList";
 
 export default function Todos() {
     return (
-        <main className="min-h-screen bg-[var(--color-background)] px-4 py-8 sm:px-6 lg:px-8">
+        <main className="min-h-screen bg-[var(--color-background)] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             <div className="mx-auto max-w-6xl">
                 <div className="mb-8">
                     <p className="text-sm font-medium text-[var(--color-accent)]">
                         YOUR WORKSPACE
                     </p>
 
-                    <h1 className="mt-2 text-3xl font-bold text-[var(--color-text)]">
+                    <h1 className="mt-2 text-2xl font-bold sm:text-3xl text-[var(--color-text)]">
                         Todos
                     </h1>
 
