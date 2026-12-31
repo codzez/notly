@@ -116,7 +116,12 @@ export default function NoteCard({
 
                     <button
                         type="button"
-                        onClick={() => setShowDeleteDialog(true)}
+                        onClick={(event) => {
+                            // Prevent the parent note link from opening.
+                            event.preventDefault();
+                            event.stopPropagation();
+                            setShowDeleteDialog(true);
+                        }}
                         title="Delete note"
                         className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] transition-colors hover:border-red-400 hover:bg-red-500 hover:text-white"
                     >
